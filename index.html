@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FADDE5">
   <meta name="description" content="สวนดอกไม้ในจดหมายรักจากแจ๊คถึงโมเดล ตั้งแต่วันที่ 1 มกราคม 2568">
-  <title>แจ๊ค × โมเดล | สวนดอกไม้ของเรา</title>
+  <title>แจ๊ค ♥ โมเดล | สวนดอกไม้ของเรา</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -117,6 +117,21 @@
     h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 1.02; }
     h2 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.08; }
     h1 em, h2 em { color: var(--blossom); font-style: normal; }
+    .hero h1 em { display: inline-block; white-space: nowrap; }
+    .love-heart {
+      display: inline-block;
+      color: var(--blossom);
+      font-size: .72em;
+      filter: drop-shadow(0 8px 10px rgba(112, 41, 61, .18));
+      transform-origin: center 62%;
+      animation: heart-beat 2.8s var(--ease-out) infinite;
+    }
+    @keyframes heart-beat {
+      0%, 72%, 100% { transform: scale(1) rotate(-3deg); }
+      78% { transform: scale(1.16) rotate(2deg); }
+      84% { transform: scale(1.03) rotate(-2deg); }
+      90% { transform: scale(1.12) rotate(1deg); }
+    }
     p { text-wrap: pretty; }
     .chapter {
       margin: 0 0 16px;
@@ -763,6 +778,212 @@
     }
     .signature { margin-top: 34px; color: var(--berry); }
     .signature strong { font-size: 1.35rem; }
+    .memory-reel {
+      --reel-duration: 46s;
+      width: 100vw;
+      margin-top: clamp(78px, 10vw, 124px);
+      padding: clamp(64px, 9vw, 104px) 0 82px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(232, 93, 134, .14) 0 5%, transparent 5.2%),
+        radial-gradient(circle at 86% 82%, rgba(113, 131, 107, .15) 0 7%, transparent 7.2%),
+        var(--paper);
+      color: var(--ink);
+      text-align: left;
+      animation: reel-unfold .9s var(--ease-out) both;
+    }
+    .memory-reel[hidden] { display: none; }
+    @keyframes reel-unfold {
+      from { opacity: 0; clip-path: inset(0 50% 0 50%); filter: saturate(.72); }
+      to { opacity: 1; clip-path: inset(0); filter: saturate(1); }
+    }
+    .memory-reel__heading {
+      display: grid;
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 14px 28px;
+    }
+    .memory-reel__heading .chapter { grid-column: 1 / -1; margin: 0; }
+    .memory-reel__heading h3 {
+      max-width: 760px;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: .98;
+      text-wrap: balance;
+    }
+    .memory-reel__heading h3 em {
+      color: var(--blossom);
+      font-style: normal;
+    }
+    .memory-reel__copy {
+      grid-column: 1 / -1;
+      max-width: 64ch;
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+    .reel-toggle {
+      min-height: 48px;
+      border: 1px solid rgba(112, 41, 61, .18);
+      border-radius: var(--radius-control);
+      padding: 11px 18px;
+      background: var(--ivory);
+      color: var(--berry);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 5px 7px 0 rgba(112, 41, 61, .12);
+      transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out);
+    }
+    .memory-reel__window {
+      position: relative;
+      margin-top: 38px;
+      overflow: hidden;
+      padding: 28px 0 58px;
+      isolation: isolate;
+    }
+    .memory-reel__window::before,
+    .memory-reel__window::after {
+      content: "";
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      bottom: 0;
+      width: min(9vw, 110px);
+      pointer-events: none;
+    }
+    .memory-reel__window::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--paper), transparent);
+    }
+    .memory-reel__window::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--paper), transparent);
+    }
+    .memory-track {
+      display: flex;
+      width: max-content;
+      gap: 24px;
+      padding-left: 12px;
+    }
+    .memory-track.is-ready {
+      animation: memory-reel-drift var(--reel-duration) linear infinite;
+    }
+    .memory-track.is-ready:not(.is-paused) { will-change: transform; }
+    .memory-track.is-paused { animation-play-state: paused; }
+    @keyframes memory-reel-drift {
+      to { transform: translate3d(calc(-50% - 12px), 0, 0); }
+    }
+    .memory-reel:hover .memory-track,
+    .memory-reel:focus-within .memory-track {
+      animation-play-state: paused;
+    }
+    .memory-group {
+      display: flex;
+      gap: 24px;
+    }
+    .reel-card {
+      --card-tilt: -2deg;
+      --caption-tilt: 1deg;
+      --note-color: #F8E7A8;
+      position: relative;
+      flex: 0 0 clamp(220px, 24vw, 300px);
+      margin: 0;
+      padding: 12px 12px 0;
+      background: var(--ivory);
+      box-shadow: 12px 18px 34px rgba(112, 41, 61, .17);
+      transform: rotate(var(--card-tilt));
+    }
+    .reel-card:nth-child(2n) { --card-tilt: 2deg; --caption-tilt: -1.5deg; --note-color: #F7CAD7; }
+    .reel-card:nth-child(3n) { --card-tilt: -1deg; --caption-tilt: 2deg; --note-color: #DCE5CC; }
+    .reel-card:nth-child(4n) { --card-tilt: 2.5deg; --caption-tilt: -2deg; --note-color: #F2D5BA; }
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: -14px;
+      left: 50%;
+      width: 88px;
+      height: 28px;
+      background: rgba(239, 161, 181, .58);
+      box-shadow: 0 3px 8px rgba(112, 41, 61, .08);
+      transform: translateX(-50%) rotate(-3deg);
+    }
+    .reel-photo {
+      position: relative;
+      display: grid;
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 26% 22%, rgba(232, 93, 134, .34) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 76% 78%, rgba(113, 131, 107, .28) 0 10%, transparent 10.5%),
+        linear-gradient(145deg, #F9DDE5, #FFF8EE 58%, #E6EBD8);
+      color: var(--berry);
+      box-shadow: inset 0 0 0 1px rgba(112, 41, 61, .08);
+      text-align: center;
+    }
+    .reel-photo::before,
+    .reel-photo::after {
+      content: "";
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border-radius: 70% 30% 68% 32%;
+      background: rgba(255, 255, 255, .36);
+      transform: rotate(34deg);
+    }
+    .reel-photo::before { top: -34px; right: -24px; }
+    .reel-photo::after { bottom: -42px; left: -30px; transform: rotate(-24deg); }
+    .reel-photo__placeholder {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      color: var(--berry);
+    }
+    .reel-photo__placeholder strong {
+      display: block;
+      color: var(--blossom);
+      font-size: clamp(3.4rem, 8vw, 5.6rem);
+      line-height: 1;
+      filter: drop-shadow(0 8px 12px rgba(112, 41, 61, .14));
+    }
+    .reel-photo__placeholder small {
+      display: block;
+      margin-top: 12px;
+      font-size: .86rem;
+      font-weight: 800;
+    }
+    .reel-card figcaption {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 84px;
+      margin: 12px -4px -24px;
+      place-items: center start;
+      padding: 17px 18px;
+      background: var(--note-color);
+      box-shadow: 7px 10px 18px rgba(112, 41, 61, .14);
+      clip-path: polygon(0 4%, 8% 1%, 17% 4%, 27% 1%, 38% 3%, 49% 0, 60% 3%, 72% 1%, 84% 4%, 94% 1%, 100% 3%, 98% 96%, 88% 99%, 77% 96%, 65% 100%, 53% 97%, 41% 100%, 29% 97%, 17% 100%, 6% 97%, 1% 99%);
+      color: var(--berry);
+      font-size: .95rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: left;
+      transform: rotate(var(--caption-tilt));
+    }
+    .memory-reel__hint {
+      width: min(1080px, calc(100% - 40px));
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
     .replay-button {
       margin-top: 38px;
       background: transparent;
@@ -815,6 +1036,7 @@
       .flower-button:hover .flower-head { transform: translateY(-7px) rotate(8deg); }
       .pressed-flower:hover { transform: translateY(-8px) rotate(-2deg); }
       .answers button:hover:not(:disabled), .reveal-button:hover:not(:disabled) { transform: translate(-2px, -3px); box-shadow: 9px 13px 0 rgba(112, 41, 61, .2); }
+      .reel-toggle:hover { transform: translate(-2px, -2px); box-shadow: 8px 10px 0 rgba(112, 41, 61, .14); }
       .replay-button:hover { color: var(--ink); }
     }
 
@@ -825,6 +1047,7 @@
         --page-gutter: 20px;
       }
       h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+      .hero h1 em { font-size: .82em; }
       h2 { font-size: clamp(2.5rem, 12vw, 4rem); }
       .hero { padding-top: 64px; padding-bottom: 48px; }
       .hero-copy { max-width: 32ch; margin-top: 14px; }
@@ -870,12 +1093,29 @@
       .finale h2 br { display: none; }
       .love-letter { margin-top: 40px; padding: 42px 28px; transform: none; }
       .love-letter::before { inset: 12px; }
+      .memory-reel { --reel-duration: 34s; padding-bottom: 68px; }
+      .memory-reel__heading { grid-template-columns: 1fr; }
+      .memory-reel__heading h3 { font-size: clamp(2.6rem, 13vw, 4rem); }
+      .reel-toggle { justify-self: start; }
+      .memory-reel__window { margin-top: 28px; }
+      .memory-group { gap: 16px; }
+      .memory-track { gap: 16px; padding-left: 8px; }
+      .memory-track.is-ready { animation-name: memory-reel-drift-mobile; }
+      @keyframes memory-reel-drift-mobile {
+        to { transform: translate3d(calc(-50% - 8px), 0, 0); }
+      }
+      .reel-card { flex-basis: min(230px, 72vw); }
+      .memory-reel__window::before,
+      .memory-reel__window::after { width: 34px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal { animation: none; }
+      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal, .love-heart, .memory-reel, .memory-track.is-ready { animation: none; }
       .hero-bg, .ribbon-progress__fill, .envelope, .envelope-flap, .envelope-paper, .wax-seal, .flower-head, .flower-petal, .flower-core, .pressed-flower, .pressed-flower__head, .answers button, .reveal-button { transition: none; }
+      .memory-reel__window { overflow-x: auto; scroll-snap-type: x mandatory; }
+      .memory-group[aria-hidden="true"] { display: none; }
+      .reel-card { scroll-snap-align: center; }
     }
   </style>
 </head>
@@ -893,7 +1133,7 @@
       </div>
       <div class="hero-content">
         <p class="date-mark">01 • 01 • 2568</p>
-        <h1 id="hero-title">สวนดอกไม้<br>ของ <em>แจ๊ค × โมเดล</em></h1>
+        <h1 id="hero-title">สวนดอกไม้<br>ของ <em aria-label="แจ๊ค รัก โมเดล">แจ๊ค <span class="love-heart" aria-hidden="true">♥</span> โมเดล</em></h1>
         <p class="hero-copy">จดหมายฉบับนี้จะค่อย ๆ เบ่งบาน เมื่อโมเดลแตะลงไปทีละนิด</p>
         <button id="open-envelope" class="envelope" aria-label="เปิดจดหมายจากแจ๊ค" aria-expanded="false">
           <span class="envelope-paper">ถึง โมเดล</span>
@@ -1009,8 +1249,73 @@
         <p class="signature">รักนะ,<br><strong>แจ๊ค</strong> ♥</p>
       </article>
 
+      <section id="memory-reel" class="memory-reel" aria-labelledby="memory-reel-title" hidden>
+        <div class="memory-reel__heading">
+          <p class="chapter">เรื่องของเรายังเล่าต่อได้อีกเรื่อย ๆ</p>
+          <h3 id="memory-reel-title">สายรูปคู่ที่<br><em>เลื่อนไม่มีวันจบ</em></h3>
+          <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false">หยุดรูปเลื่อน</button>
+          <p class="memory-reel__copy">แต่ละรูปจะมี Post-it ใบเล็กไว้เขียนเรื่องของเรา พอแจ๊คส่งรูปคู่มา ก็เปลี่ยนช่องหัวใจเหล่านี้เป็นรูปจริงได้ทันที</p>
+        </div>
+
+        <div class="memory-reel__window" aria-label="แถบรูปคู่ของแจ๊คและโมเดล">
+          <div id="memory-track" class="memory-track">
+            <div id="memory-group" class="memory-group" role="list">
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 1">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 01</small></span>
+                </div>
+                <figcaption>แปะความทรงจำใบแรกไว้ตรงนี้</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 2">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 02</small></span>
+                </div>
+                <figcaption>รอยยิ้มรูปโปรดกำลังเดินทางมา</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 3">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 03</small></span>
+                </div>
+                <figcaption>อีกหนึ่งรูปของ แจ๊ค ♥ โมเดล</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 4">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 04</small></span>
+                </div>
+                <figcaption>เก็บที่ว่างไว้ให้วันน่ารัก ๆ</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 5">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 05</small></span>
+                </div>
+                <figcaption>Post-it ใบนี้รอเรื่องของเรา</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 6">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 06</small></span>
+                </div>
+                <figcaption>หนึ่งรูป หนึ่งหน้าของความทรงจำ</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 7">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 07</small></span>
+                </div>
+                <figcaption>รูปคู่ใบโปรดจะอยู่ตรงนี้</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 8">
+                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 08</small></span>
+                </div>
+                <figcaption>แล้วค่อยเล่าต่อไปด้วยกันเรื่อย ๆ</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <p class="memory-reel__hint">รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”</p>
+      </section>
+
       <button id="replay" class="replay-button" hidden>กลับไปปลูกสวนของเราอีกครั้ง</button>
-      <footer>JACK × MODEL · SINCE 01.01.2568</footer>
+      <footer>JACK ♥ MODEL · SINCE 01.01.2568</footer>
     </section>
   </main>
 
@@ -1020,13 +1325,55 @@
     const $$ = (selector) => [...document.querySelectorAll(selector)];
     const flowerButtons = $$(".flower-button");
     const noteButtons = $$(".pressed-flower");
+    const memoryReel = $("#memory-reel");
+    const memoryTrack = $("#memory-track");
+    const memoryGroup = $("#memory-group");
+    const reelToggle = $("#reel-toggle");
     let opened = false;
     let bloomed = new Set();
     let noteChosen = false;
     let quizDone = false;
     let revealed = false;
+    let reelManuallyPaused = false;
+    let reelInView = false;
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    const memoryGroupClone = memoryGroup.cloneNode(true);
+    memoryGroupClone.removeAttribute("id");
+    memoryGroupClone.setAttribute("aria-hidden", "true");
+    memoryTrack.appendChild(memoryGroupClone);
+    memoryTrack.classList.add("is-ready");
+
+    function syncReelMotion() {
+      const shouldPause = reducedMotion.matches || reelManuallyPaused || !reelInView || document.hidden;
+      memoryTrack.classList.toggle("is-paused", shouldPause);
+      reelToggle.hidden = reducedMotion.matches;
+      $(".memory-reel__hint").textContent = reducedMotion.matches
+        ? "ปัดซ้าย–ขวาเพื่อดูรูปทีละใบได้ตามจังหวะของโมเดล"
+        : "รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”";
+    }
+
+    if ("IntersectionObserver" in window) {
+      const reelObserver = new IntersectionObserver((entries) => {
+        reelInView = entries.some((entry) => entry.isIntersecting);
+        syncReelMotion();
+      }, { threshold: .15 });
+      reelObserver.observe(memoryReel);
+    } else {
+      reelInView = true;
+    }
+
+    reelToggle.addEventListener("click", () => {
+      reelManuallyPaused = !reelManuallyPaused;
+      reelToggle.setAttribute("aria-pressed", String(reelManuallyPaused));
+      reelToggle.textContent = reelManuallyPaused ? "ให้รูปเลื่อนต่อ" : "หยุดรูปเลื่อน";
+      syncReelMotion();
+    });
+
+    document.addEventListener("visibilitychange", syncReelMotion);
+    reducedMotion.addEventListener("change", syncReelMotion);
+    syncReelMotion();
 
     function revealSection(element) {
       element.hidden = false;
@@ -1111,6 +1458,11 @@
       $("#reveal").textContent = "เปิดข้อความจากแจ๊ค";
       $("#reveal").setAttribute("aria-expanded", "false");
       $("#love-letter").hidden = true;
+      memoryReel.hidden = true;
+      reelManuallyPaused = false;
+      reelToggle.setAttribute("aria-pressed", "false");
+      reelToggle.textContent = "หยุดรูปเลื่อน";
+      syncReelMotion();
       $("#replay").hidden = true;
       $$(".tap-petal, .celebration-petal").forEach((petal) => petal.remove());
       updateProgress();
@@ -1195,8 +1547,10 @@
       $("#reveal").textContent = "เปิดจดหมายแล้ว";
       $("#reveal").setAttribute("aria-expanded", "true");
       $("#love-letter").hidden = false;
+      memoryReel.hidden = false;
       $("#replay").hidden = false;
       celebratePetals(38);
+      requestAnimationFrame(syncReelMotion);
       window.setTimeout(() => $("#love-letter").focus({ preventScroll: true }), reducedMotion.matches ? 0 : 760);
     });
 
