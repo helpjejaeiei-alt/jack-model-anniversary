@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#101028">
   <meta name="description" content="กล่องความทรงจำเล็ก ๆ จากแจ๊คถึงโมเดล ตั้งแต่วันที่ 1 มกราคม 2568">
   <title>แจ๊ค × โมเดล | Our Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -34,9 +37,10 @@
       overflow-x: hidden;
       background: var(--night);
       color: var(--starlight);
-      font-family: "Leelawadee UI", Tahoma, sans-serif;
+      font-family: "Kanit", "Leelawadee UI", Tahoma, sans-serif;
       font-size: 1rem;
       line-height: 1.7;
+      font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
     button { font: inherit; }
@@ -103,12 +107,14 @@
       max-width: 900px;
       margin: 16px 0 24px;
       font-size: clamp(2.7rem, 11vw, 6rem);
-      line-height: .96;
+      line-height: 1.02;
+      letter-spacing: -.025em;
     }
     h2 {
       margin: 0 0 24px;
       font-size: clamp(2.7rem, 7vw, 5rem);
-      line-height: 1.02;
+      line-height: 1.08;
+      letter-spacing: -.025em;
     }
     h1 em, h2 em { color: var(--rose); font-style: normal; }
     .chapter {
