@@ -344,21 +344,12 @@
     }
     .photo-strip figure:first-child { transform: rotate(-6deg); }
     .photo-strip figure:nth-child(2) { transform: translateY(62px) rotate(5deg); }
-    .photo-placeholder {
-      display: grid;
-      aspect-ratio: 4 / 5;
-      place-items: center;
-      padding: 24px;
-      background: var(--paper);
-      color: var(--berry);
-      text-align: center;
-      line-height: 1.5;
-    }
-    .photo-placeholder::before {
-      content: "✿";
+    .story-photo {
       display: block;
-      color: var(--blossom);
-      font-size: 2.2rem;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--paper);
+      object-fit: cover;
     }
     figcaption { padding-top: 12px; color: var(--muted); font-size: .875rem; text-align: center; }
 
@@ -734,6 +725,7 @@
 
     .finale {
       min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
       padding-bottom: 40px;
       background: var(--blush);
@@ -779,9 +771,10 @@
     .signature { margin-top: 34px; color: var(--berry); }
     .signature strong { font-size: 1.35rem; }
     .memory-reel {
-      --reel-duration: 46s;
+      --reel-duration: 62s;
       width: 100vw;
       margin-top: clamp(78px, 10vw, 124px);
+      justify-self: center;
       padding: clamp(64px, 9vw, 104px) 0 82px;
       overflow: hidden;
       background:
@@ -927,14 +920,27 @@
       box-shadow: inset 0 0 0 1px rgba(112, 41, 61, .08);
       text-align: center;
     }
+    .reel-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s var(--ease-out), filter .7s var(--ease-out);
+    }
+    .reel-card:hover .reel-photo img,
+    .reel-card:focus-within .reel-photo img {
+      filter: saturate(1.08);
+      transform: scale(1.035);
+    }
     .reel-photo::before,
     .reel-photo::after {
       content: "";
       position: absolute;
+      z-index: 1;
       width: 88px;
       height: 88px;
       border-radius: 70% 30% 68% 32%;
-      background: rgba(255, 255, 255, .36);
+      background: rgba(255, 255, 255, .18);
+      pointer-events: none;
       transform: rotate(34deg);
     }
     .reel-photo::before { top: -34px; right: -24px; }
@@ -980,6 +986,80 @@
     .memory-reel__hint {
       width: min(1080px, calc(100% - 40px));
       margin: 10px auto 0;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+    .moving-memories {
+      width: min(1080px, calc(100% - 40px));
+      margin: clamp(68px, 9vw, 104px) auto 0;
+    }
+    .moving-memories__heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 34ch);
+      align-items: end;
+      gap: 18px 32px;
+      margin-bottom: 34px;
+    }
+    .moving-memories__heading .chapter {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .moving-memories__heading h4 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2rem, 4.6vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -.035em;
+      line-height: 1;
+      text-wrap: balance;
+    }
+    .moving-memories__heading h4 em {
+      color: var(--blossom);
+      font-style: normal;
+    }
+    .moving-memories__heading p:last-child {
+      margin: 0;
+      color: var(--muted);
+    }
+    .video-postcards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px;
+    }
+    .video-card {
+      --video-tilt: -1.7deg;
+      margin: 0;
+      padding: 12px 12px 18px;
+      background: var(--ivory);
+      box-shadow: 12px 18px 34px rgba(112, 41, 61, .17);
+      transform: rotate(var(--video-tilt));
+    }
+    .video-card:nth-child(2) {
+      --video-tilt: 1.8deg;
+      margin-top: 32px;
+    }
+    .video-card:nth-child(3) { --video-tilt: -.8deg; }
+    .memory-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border: 0;
+      background: #1d1417;
+      object-fit: cover;
+    }
+    .video-card figcaption {
+      min-height: 68px;
+      padding: 15px 10px 0;
+      color: var(--berry);
+      font-size: .95rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .video-note {
+      margin: 28px 0 0;
       color: var(--muted);
       font-size: .9rem;
       text-align: center;
@@ -1093,7 +1173,7 @@
       .finale h2 br { display: none; }
       .love-letter { margin-top: 40px; padding: 42px 28px; transform: none; }
       .love-letter::before { inset: 12px; }
-      .memory-reel { --reel-duration: 34s; padding-bottom: 68px; }
+      .memory-reel { --reel-duration: 52s; padding-bottom: 68px; }
       .memory-reel__heading { grid-template-columns: 1fr; }
       .memory-reel__heading h3 { font-size: clamp(2.6rem, 13vw, 4rem); }
       .reel-toggle { justify-self: start; }
@@ -1107,6 +1187,14 @@
       .reel-card { flex-basis: min(230px, 72vw); }
       .memory-reel__window::before,
       .memory-reel__window::after { width: 34px; }
+      .moving-memories__heading { grid-template-columns: 1fr; }
+      .video-postcards {
+        grid-template-columns: 1fr;
+        width: min(390px, 100%);
+        margin: 0 auto;
+        gap: 34px;
+      }
+      .video-card:nth-child(2) { margin-top: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1156,14 +1244,14 @@
       </div>
       <div class="memory-path">
         <div class="silk-ribbon" aria-hidden="true"></div>
-        <div class="photo-strip" aria-label="ตำแหน่งสำหรับรูปคู่ที่จะเพิ่มภายหลัง">
+        <div class="photo-strip" aria-label="รูปความทรงจำของแจ๊คและโมเดล">
           <figure>
-            <div class="photo-placeholder" role="img" aria-label="ตำแหน่งรูปคู่ใบแรก">รูปของเรา<br>กำลังเดินทางมา</div>
-            <figcaption>ความทรงจำที่ 01</figcaption>
+            <img class="story-photo" src="media/photo-02-mirror.webp" alt="แจ๊คและโมเดลถ่ายรูปผ่านกระจกด้วยกัน" width="1080" height="1350" loading="lazy" decoding="async">
+            <figcaption>ในกระจกมีเราสองคน</figcaption>
           </figure>
           <figure>
-            <div class="photo-placeholder" role="img" aria-label="ตำแหน่งรูปคู่ใบที่สอง">เก็บที่ว่าง<br>ไว้ให้รอยยิ้ม</div>
-            <figcaption>ความทรงจำที่ 02</figcaption>
+            <img class="story-photo" src="media/photo-05-paws.webp" alt="แจ๊คและโมเดลถ่ายรูปใกล้กันพร้อมทำมือเหมือนอุ้งเท้า" width="1080" height="1350" loading="lazy" decoding="async">
+            <figcaption>มุมใกล้ ๆ ของเรา</figcaption>
           </figure>
         </div>
       </div>
@@ -1254,64 +1342,114 @@
           <p class="chapter">เรื่องของเรายังเล่าต่อได้อีกเรื่อย ๆ</p>
           <h3 id="memory-reel-title">สายรูปคู่ที่<br><em>เลื่อนไม่มีวันจบ</em></h3>
           <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false">หยุดรูปเลื่อน</button>
-          <p class="memory-reel__copy">แต่ละรูปจะมี Post-it ใบเล็กไว้เขียนเรื่องของเรา พอแจ๊คส่งรูปคู่มา ก็เปลี่ยนช่องหัวใจเหล่านี้เป็นรูปจริงได้ทันที</p>
+          <p class="memory-reel__copy">รูปจริงทุกใบเก็บทั้งมุมหวาน มุมตลก และวันธรรมดาที่น่าจำไว้ด้วยกัน พร้อม Post-it ใบเล็กที่เล่าเรื่องของเรา</p>
         </div>
 
         <div class="memory-reel__window" aria-label="แถบรูปคู่ของแจ๊คและโมเดล">
           <div id="memory-track" class="memory-track">
             <div id="memory-group" class="memory-group" role="list">
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 1">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 01</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-01-intimate.webp" alt="แจ๊คและโมเดลนอนถ่ายรูปใกล้กัน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>แปะความทรงจำใบแรกไว้ตรงนี้</figcaption>
+                <figcaption>มุมใกล้ ๆ ที่มีโมเดลอยู่ข้างกัน</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 2">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 02</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-02-mirror.webp" alt="แจ๊คและโมเดลถ่ายรูปผ่านกระจกด้วยกัน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>รอยยิ้มรูปโปรดกำลังเดินทางมา</figcaption>
+                <figcaption>ในกระจกมีเราสองคนพอดี</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 3">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 03</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-03-bite.webp" alt="โมเดลกำลังชิมอาหารจากตะเกียบ" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>อีกหนึ่งรูปของ แจ๊ค ♥ โมเดล</figcaption>
+                <figcaption>หนึ่งคำพอดีของโมเดล</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 4">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 04</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-04-bouquet.webp" alt="โมเดลยิ้มอยู่หลังช่อดอกไม้สีฟ้าและสีขาว" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>เก็บที่ว่างไว้ให้วันน่ารัก ๆ</figcaption>
+                <figcaption>ดอกไม้เต็มอ้อมแขน กับรอยยิ้มเต็มหัวใจ</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 5">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 05</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-05-paws.webp" alt="แจ๊คและโมเดลถ่ายรูปใกล้กันพร้อมทำมือเหมือนอุ้งเท้า" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>Post-it ใบนี้รอเรื่องของเรา</figcaption>
+                <figcaption>สองคน สองแก้ม และหนึ่งความทรงจำ</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 6">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 06</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-06-candid.webp" alt="แจ๊คและโมเดลเล่นฟิลเตอร์หนวดด้วยกัน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>หนึ่งรูป หนึ่งหน้าของความทรงจำ</figcaption>
+                <figcaption>เล่นด้วยกันจนได้รูปโปรดอีกใบ</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 7">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 07</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-07-pink-phone.webp" alt="โมเดลถือโทรศัพท์สีชมพูและยิ้มอยู่ใต้แสงไฟกลางคืน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>รูปคู่ใบโปรดจะอยู่ตรงนี้</figcaption>
+                <figcaption>โมเดลกับโทรศัพท์สีชมพูคู่ใจ</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
-                <div class="reel-photo" role="img" aria-label="ตำแหน่งรูปคู่ใบที่ 8">
-                  <span class="reel-photo__placeholder"><strong>♥</strong><small>รูปคู่ใบที่ 08</small></span>
+                <div class="reel-photo">
+                  <img src="media/photo-08-grill.webp" alt="โมเดลทำท่าชูสองนิ้วขณะกินหมูกระทะ" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>แล้วค่อยเล่าต่อไปด้วยกันเรื่อย ๆ</figcaption>
+                <figcaption>มื้อนี้มีรอยยิ้มเป็นของหวาน</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo">
+                  <img src="media/photo-09-candid.webp" alt="แจ๊คและโมเดลเล่นฟิลเตอร์สีชมพูด้วยกัน" width="1080" height="1350" loading="lazy" decoding="async">
+                </div>
+                <figcaption>โหมดน่ารักของเราสองคน</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo">
+                  <img src="media/photo-10-candid.webp" alt="แจ๊คและโมเดลเล่นฟิลเตอร์ผมและหนวดแบบตลกด้วยกัน" width="1080" height="1350" loading="lazy" decoding="async">
+                </div>
+                <figcaption>หลุดแค่ไหนก็ยังเป็นรูปโปรด</figcaption>
+              </figure>
+              <figure class="reel-card" role="listitem">
+                <div class="reel-photo">
+                  <img src="media/photo-11-pout.webp" alt="โมเดลถือเครื่องดื่มและทำหน้างอนน่ารักอยู่ในสวน" width="1080" height="1350" loading="lazy" decoding="async">
+                </div>
+                <figcaption>งอนนิดเดียว แต่น่ารักเต็มร้อย</figcaption>
               </figure>
             </div>
           </div>
         </div>
         <p class="memory-reel__hint">รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”</p>
+
+        <section id="moving-memories" class="moving-memories" aria-labelledby="moving-memories-title">
+          <div class="moving-memories__heading">
+            <p class="chapter">โปสการ์ดที่ขยับได้</p>
+            <h4 id="moving-memories-title">บางช่วงเวลา<br><em>มีเสียงและการเคลื่อนไหว</em></h4>
+            <p>แตะเล่นทีละใบได้เลย พอเปิดใบใหม่ ใบก่อนหน้าจะหยุดให้เอง เพื่อให้แต่ละโมเมนต์ได้เล่าเรื่องเต็มที่</p>
+          </div>
+          <div class="video-postcards">
+            <figure class="video-card">
+              <video class="memory-video" controls playsinline preload="metadata" poster="media/video-poster-01.jpg">
+                <source src="media/memory-moment-01.mp4" type="video/mp4">
+                เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ
+              </video>
+              <figcaption>เดินข้างกันในวันธรรมดา</figcaption>
+            </figure>
+            <figure class="video-card">
+              <video class="memory-video" controls playsinline preload="metadata" poster="media/video-poster-02.jpg">
+                <source src="media/memory-moment-02.mp4" type="video/mp4">
+                เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ
+              </video>
+              <figcaption>โมเดลในโหมดตั้งใจที่สุด</figcaption>
+            </figure>
+            <figure class="video-card">
+              <video class="memory-video" controls playsinline preload="metadata" poster="media/video-poster-03.jpg">
+                <source src="media/memory-moment-03.mp4" type="video/mp4">
+                เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ
+              </video>
+              <figcaption>ช่วงเวลานุ่ม ๆ ของเราสองคน</figcaption>
+            </figure>
+          </div>
+          <p class="video-note">วิดีโอจะไม่เล่นเอง — โมเดลเป็นคนเลือกจังหวะทุกครั้ง ♡</p>
+        </section>
       </section>
 
       <button id="replay" class="replay-button" hidden>กลับไปปลูกสวนของเราอีกครั้ง</button>
@@ -1329,6 +1467,7 @@
     const memoryTrack = $("#memory-track");
     const memoryGroup = $("#memory-group");
     const reelToggle = $("#reel-toggle");
+    const memoryVideos = $$(".memory-video");
     let opened = false;
     let bloomed = new Set();
     let noteChosen = false;
@@ -1371,7 +1510,27 @@
       syncReelMotion();
     });
 
-    document.addEventListener("visibilitychange", syncReelMotion);
+    memoryVideos.forEach((video) => {
+      video.addEventListener("play", () => {
+        memoryVideos.forEach((otherVideo) => {
+          if (otherVideo !== video) otherVideo.pause();
+        });
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          memoryVideos.forEach((video) => video.pause());
+        }
+      }, { threshold: .08 });
+      videoObserver.observe($("#moving-memories"));
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      syncReelMotion();
+      if (document.hidden) memoryVideos.forEach((video) => video.pause());
+    });
     reducedMotion.addEventListener("change", syncReelMotion);
     syncReelMotion();
 
@@ -1462,6 +1621,10 @@
       reelManuallyPaused = false;
       reelToggle.setAttribute("aria-pressed", "false");
       reelToggle.textContent = "หยุดรูปเลื่อน";
+      memoryVideos.forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+      });
       syncReelMotion();
       $("#replay").hidden = true;
       $$(".tap-petal, .celebration-petal").forEach((petal) => petal.remove());
