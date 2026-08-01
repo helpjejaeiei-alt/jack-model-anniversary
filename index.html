@@ -1608,21 +1608,309 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal, .love-heart, .memory-reel, .memory-track.is-ready, .kitty-kicker i, .kitty-bow { animation: none; }
-      .hero-bg, .ribbon-progress__fill, .envelope, .envelope-flap, .envelope-paper, .wax-seal, .flower-head, .flower-petal, .flower-core, .pressed-flower, .pressed-flower__head, .answers button, .reveal-button, .kitty-mail-face, .kitty-bow { transition: none; }
+      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal, .love-heart, .memory-reel, .memory-track.is-ready, .kitty-kicker i, .kitty-bow, .lock-bow, .lock-card.is-wrong { animation: none; }
+      .hero-bg, .ribbon-progress__fill, .envelope, .envelope-flap, .envelope-paper, .wax-seal, .flower-head, .flower-petal, .flower-core, .pressed-flower, .pressed-flower__head, .answers button, .reveal-button, .kitty-mail-face, .kitty-bow, .love-lock, .lock-card, .lock-submit { transition: none; }
       .memory-reel__window { overflow-x: auto; scroll-snap-type: x mandatory; }
       .memory-group[aria-hidden="true"] { display: none; }
       .reel-card { scroll-snap-align: center; }
     }
+
+    body.is-locked { overflow: hidden; }
+    body.is-locked .skip-link,
+    body.is-locked .ribbon-progress,
+    body.is-locked main { visibility: hidden; }
+
+    .love-lock[hidden] { display: none; }
+    .love-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      min-height: 100svh;
+      padding: 38px 20px;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      isolation: isolate;
+      background: var(--hero-bg) center / cover no-repeat;
+      clip-path: circle(150% at 50% 52%);
+      opacity: 1;
+      filter: blur(0);
+      transition:
+        clip-path 820ms cubic-bezier(.16, 1, .3, 1),
+        filter 620ms cubic-bezier(.16, 1, .3, 1),
+        opacity 620ms ease;
+    }
+    .love-lock::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: rgba(255, 247, 249, .58);
+    }
+    .love-lock::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 13% 19%, rgba(247, 142, 176, .22) 0 40px, transparent 41px),
+        radial-gradient(circle at 85% 75%, rgba(228, 61, 98, .14) 0 58px, transparent 59px),
+        radial-gradient(circle at 77% 13%, rgba(244, 201, 78, .18) 0 15px, transparent 16px);
+    }
+    .love-lock.is-unlocking {
+      clip-path: circle(0 at 50% 55%);
+      opacity: .42;
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      padding: 84px 38px 34px;
+      text-align: center;
+      color: var(--ink);
+      background: var(--ivory);
+      border-radius: 30px;
+      box-shadow:
+        18px 22px 0 rgba(228, 61, 98, .14),
+        24px 34px 64px rgba(60, 38, 48, .18);
+      transform-origin: 50% 55%;
+      transition: transform 420ms cubic-bezier(.16, 1, .3, 1), filter 420ms ease;
+    }
+    .lock-card::before,
+    .lock-card::after {
+      content: "";
+      position: absolute;
+      top: -45px;
+      width: 105px;
+      height: 94px;
+      z-index: -1;
+      background: var(--ivory);
+      border-radius: 18px 70px 12px 56px;
+    }
+    .lock-card::before { left: 40px; transform: rotate(27deg); }
+    .lock-card::after { right: 40px; transform: scaleX(-1) rotate(27deg); }
+    .lock-card.is-wrong { animation: lock-shake 380ms cubic-bezier(.36, .07, .19, .97); }
+    .lock-card.is-success { transform: scale(1.035); filter: drop-shadow(0 15px 18px rgba(228, 61, 98, .15)); }
+    @keyframes lock-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-9px) rotate(-1deg); }
+      55% { transform: translateX(8px) rotate(1deg); }
+      78% { transform: translateX(-4px); }
+    }
+
+    .lock-face {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      width: 150px;
+      height: 48px;
+      transform: translateX(-50%);
+    }
+    .lock-eye,
+    .lock-nose {
+      position: absolute;
+      top: 13px;
+      display: block;
+      border-radius: 50%;
+    }
+    .lock-eye { width: 8px; height: 15px; background: var(--ink); }
+    .lock-eye--left { left: 40px; }
+    .lock-eye--right { right: 40px; }
+    .lock-nose {
+      top: 17px;
+      left: 50%;
+      width: 15px;
+      height: 11px;
+      transform: translateX(-50%);
+      background: var(--kitty-yellow);
+    }
+    .lock-whisker {
+      position: absolute;
+      top: 18px;
+      width: 35px;
+      height: 2px;
+      display: block;
+      background: var(--ink);
+      box-shadow: 0 -9px var(--ink), 0 9px var(--ink);
+    }
+    .lock-whisker--left { left: -8px; transform: rotate(3deg); }
+    .lock-whisker--right { right: -8px; transform: rotate(-3deg); }
+
+    .lock-bow {
+      position: absolute;
+      top: -15px;
+      left: 32px;
+      z-index: 3;
+      width: 64px;
+      height: 50px;
+      transform: rotate(-8deg);
+      filter: drop-shadow(5px 7px 0 rgba(153, 27, 61, .14));
+    }
+    .lock-bow::before,
+    .lock-bow::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      width: 34px;
+      height: 34px;
+      background: var(--kitty-red);
+      border-radius: 72% 34% 68% 38%;
+    }
+    .lock-bow::before { left: 0; transform: rotate(24deg); }
+    .lock-bow::after { right: 0; transform: scaleX(-1) rotate(24deg); }
+    .lock-bow i {
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      z-index: 2;
+      width: 25px;
+      height: 25px;
+      transform: translateX(-50%);
+      background: #c92d50;
+      border-radius: 8px;
+    }
+    .lock-card.is-success .lock-bow { animation: unlock-bow 620ms cubic-bezier(.16, 1, .3, 1); }
+    @keyframes unlock-bow {
+      0% { transform: rotate(-8deg) scale(1); }
+      45% { transform: rotate(12deg) scale(1.18); }
+      100% { transform: rotate(-8deg) scale(1); }
+    }
+
+    .lock-kicker {
+      margin: 0 0 9px;
+      color: var(--kitty-red);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .lock-card h2 {
+      margin: 0;
+      font-size: clamp(2.15rem, 8vw, 3.15rem);
+      line-height: 1.03;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    .lock-copy {
+      max-width: 31ch;
+      margin: 14px auto 23px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .lock-form { display: grid; gap: 12px; }
+    .lock-label {
+      text-align: left;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .passcode-input {
+      width: 100%;
+      height: 66px;
+      padding: 0 10px 0 18px;
+      border: 2px solid var(--kitty-pink);
+      border-radius: 16px;
+      outline: none;
+      background: var(--paper);
+      color: var(--ink);
+      font: 800 1.55rem/1 "Kanit", "Leelawadee UI", Tahoma, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .42em;
+      text-align: center;
+      caret-color: var(--kitty-red);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .passcode-input::placeholder { color: #a97a89; opacity: .72; }
+    .passcode-input:focus-visible {
+      border-color: var(--kitty-red);
+      outline: 4px solid rgba(228, 61, 98, .17);
+      outline-offset: 2px;
+    }
+    .lock-form.has-error .passcode-input {
+      border-color: #a52145;
+      background: #fff7f9;
+    }
+    .lock-submit {
+      min-height: 56px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--kitty-red);
+      color: var(--ivory);
+      font: 800 1rem/1.2 "Kanit", "Leelawadee UI", Tahoma, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #b92349;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+    .lock-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 9px 0 #b92349; }
+    .lock-submit:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 #b92349; }
+    .lock-submit:focus-visible { outline: 4px solid rgba(228, 61, 98, .22); outline-offset: 3px; }
+    .lock-submit:disabled { opacity: .46; cursor: not-allowed; box-shadow: 0 4px 0 rgba(185, 35, 73, .72); }
+    .lock-message {
+      min-height: 24px;
+      margin: 1px 0 0;
+      color: #92213d;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .lock-form.is-success .lock-message { color: #4d6649; }
+    .lock-hint {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 520px) {
+      .love-lock { padding: 30px 16px; }
+      .lock-card { padding: 76px 22px 26px; border-radius: 26px; }
+      .lock-card::before,
+      .lock-card::after { top: -37px; width: 88px; height: 80px; }
+      .lock-card::before { left: 30px; }
+      .lock-card::after { right: 30px; }
+      .lock-bow { left: 22px; transform: scale(.9) rotate(-8deg); }
+      .lock-card h2 { font-size: clamp(2rem, 10vw, 2.55rem); }
+      .lock-copy { margin-bottom: 18px; }
+      .passcode-input { height: 60px; font-size: 1.38rem; }
+    }
+
+    @media (max-height: 700px) and (orientation: landscape) {
+      .love-lock { place-items: start center; }
+      .lock-card { margin-block: 34px 20px; }
+    }
   </style>
 </head>
-<body>
+<body class="is-locked">
   <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
   <div id="progress-track" class="ribbon-progress" role="progressbar" aria-label="ความคืบหน้าของสวนดอกไม้" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span id="progress" class="ribbon-progress__fill" aria-hidden="true"></span>
   </div>
 
-  <main id="main">
+  <section id="love-lock" class="love-lock" role="dialog" aria-modal="true" aria-labelledby="lock-title" tabindex="-1">
+    <div id="lock-card" class="lock-card">
+      <span class="lock-bow" aria-hidden="true"><i></i></span>
+      <span class="lock-face" aria-hidden="true">
+        <i class="lock-eye lock-eye--left"></i>
+        <i class="lock-eye lock-eye--right"></i>
+        <i class="lock-nose"></i>
+        <i class="lock-whisker lock-whisker--left"></i>
+        <i class="lock-whisker lock-whisker--right"></i>
+      </span>
+      <p class="lock-kicker">FOR MODEL ONLY</p>
+      <h2 id="lock-title">จดหมายลับ<br>สำหรับโมเดล</h2>
+      <p class="lock-copy">ใส่วันแรกของเราให้ถูก แล้วคิตตี้จะเปิดทางเข้าสวนความทรงจำให้</p>
+      <form id="lock-form" class="lock-form" novalidate>
+        <label class="lock-label" for="anniversary-code">รหัสวันครบรอบ 6 หลัก</label>
+        <input id="anniversary-code" class="passcode-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="• • • • • •" aria-describedby="lock-hint lock-message" aria-invalid="false">
+        <button id="lock-submit" class="lock-submit" type="submit" disabled>ปลดล็อกจดหมาย&nbsp; ♥</button>
+        <p id="lock-message" class="lock-message" role="status" aria-live="polite"></p>
+      </form>
+      <p id="lock-hint" class="lock-hint">คำใบ้: วว ดด ปป — วันแรกที่เรามีกัน</p>
+    </div>
+  </section>
+
+  <main id="main" inert aria-hidden="true">
     <section class="scene hero" aria-labelledby="hero-title">
       <span class="hero-bg" aria-hidden="true"></span>
       <div class="petal-air" aria-hidden="true">
@@ -1886,6 +2174,14 @@
     const memoryGroup = $("#memory-group");
     const reelToggle = $("#reel-toggle");
     const memoryVideos = $$(".memory-video");
+    const loveLock = $("#love-lock");
+    const lockCard = $("#lock-card");
+    const lockForm = $("#lock-form");
+    const lockInput = $("#anniversary-code");
+    const lockSubmit = $("#lock-submit");
+    const lockMessage = $("#lock-message");
+    const mainContent = $("#main");
+    let unlocked = false;
     let opened = false;
     let bloomed = new Set();
     let noteChosen = false;
@@ -1951,6 +2247,64 @@
     });
     reducedMotion.addEventListener("change", syncReelMotion);
     syncReelMotion();
+
+    function clearLockError() {
+      lockForm.classList.remove("has-error");
+      lockInput.setAttribute("aria-invalid", "false");
+      if (!lockForm.classList.contains("is-success")) lockMessage.textContent = "";
+    }
+
+    lockInput.addEventListener("input", () => {
+      const digits = lockInput.value.replace(/\D/g, "").slice(0, 6);
+      if (lockInput.value !== digits) lockInput.value = digits;
+      lockSubmit.disabled = digits.length !== 6;
+      clearLockError();
+    });
+
+    lockInput.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || lockInput.value.length !== 6) return;
+      event.preventDefault();
+      lockForm.requestSubmit();
+    });
+
+    lockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (unlocked) return;
+
+      if (lockInput.value !== "010168") {
+        lockForm.classList.add("has-error");
+        lockInput.setAttribute("aria-invalid", "true");
+        lockMessage.textContent = "รหัสยังไม่ตรงกับวันของเรานะ ลองรูปแบบ ววดดปป อีกครั้ง";
+        lockCard.classList.remove("is-wrong");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("is-wrong");
+        lockInput.focus();
+        lockInput.select();
+        return;
+      }
+
+      unlocked = true;
+      clearLockError();
+      lockForm.classList.add("is-success");
+      lockCard.classList.add("is-success");
+      lockInput.disabled = true;
+      lockSubmit.disabled = true;
+      lockSubmit.textContent = "ปลดล็อกแล้ว ♥";
+      lockMessage.textContent = "ถูกต้อง — คิตตี้กำลังเปิดจดหมายให้โมเดล";
+      loveLock.classList.add("is-unlocking");
+
+      window.setTimeout(() => {
+        loveLock.hidden = true;
+        loveLock.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("is-locked");
+        mainContent.removeAttribute("inert");
+        mainContent.removeAttribute("aria-hidden");
+        celebratePetals(16);
+        $("#open-envelope").focus({ preventScroll: true });
+      }, reducedMotion.matches ? 0 : 840);
+    });
+
+    requestAnimationFrame(() => loveLock.focus({ preventScroll: true }));
 
     function revealSection(element) {
       element.hidden = false;
@@ -2053,10 +2407,10 @@
 
     updateDays();
     window.setInterval(updateDays, 60000);
-    window.addEventListener("pageshow", () => { if (!opened) window.scrollTo(0, 0); });
+    window.addEventListener("pageshow", () => { if (!unlocked || !opened) window.scrollTo(0, 0); });
 
     $("#open-envelope").addEventListener("click", (event) => {
-      if (opened) return;
+      if (!unlocked || opened) return;
       opened = true;
       event.currentTarget.classList.add("is-open");
       event.currentTarget.setAttribute("aria-expanded", "true");
