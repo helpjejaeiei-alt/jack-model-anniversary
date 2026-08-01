@@ -4,8 +4,8 @@
   <!--
   THESIS: เรื่องของแจ๊คกับโมเดลเป็นจดหมายรักธีมแมวที่ตอบสนองต่อการสัมผัส ไม่ใช่หน้ารวมสติกเกอร์การ์ตูน
   OWN-WORLD: แมวสีขาวนม โบว์แดง ชมพูแคนดี้ รอยอุ้งเท้า และกรอบรูปกระดาษที่ยังให้ภาพคู่เป็นพระเอก
-  STORY: โมเดลเปิดซอง เดินตามริบบิ้น ทำดอกตูมให้บาน เลือกดอกไม้หนึ่งดอก ตอบคำถาม แล้วเปิดจดหมาย
-  FIRST VIEWPORT: ดอกไม้จริงโอบฉาก ชื่อคู่ลอยเหนือซองหน้าแมวติดโบว์ และการเปิดซองเป็นการกระทำเดียวที่เด่นชัด
+  STORY: โมเดลเปิดซอง เดินตามริบบิ้น ทำดอกตูมให้บาน เปิดข้อความให้ครบสามดอก ตอบคำถาม แล้วเปิดจดหมาย
+  FIRST VIEWPORT: โลกชมพูที่มีหน้าแมวสีขาว โบว์แดง และหัวใจโอบฉาก ชื่อคู่ลอยเหนือซองหน้าแมวติดโบว์
   FORM: Kitty Love Letter Garden—ธีมคิตตี้ที่ผู้ใช้ระบุชัด ผสานกับโครงสวนจดหมายและความทรงจำเดิม; pinned direction, no seed.
   -->
   <meta charset="utf-8">
@@ -13,6 +13,7 @@
   <meta name="theme-color" content="#FFE7EF">
   <meta name="description" content="สวนจดหมายรักธีมคิตตี้จากแจ๊คถึงโมเดล ตั้งแต่วันที่ 1 มกราคม 2568">
   <title>แจ๊ค ♥ โมเดล | Kitty Love Letter Garden</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe7ef'/%3E%3Cpath d='M32 51S10 39 10 23c0-12 16-16 22-5 6-11 22-7 22 5 0 16-22 28-22 28Z' fill='%23e43d62'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -1608,11 +1609,159 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal, .love-heart, .memory-reel, .memory-track.is-ready, .kitty-kicker i, .kitty-bow, .lock-bow, .lock-card.is-wrong { animation: none; }
+      .scene.is-entering, .air-petal, .silk-ribbon, .surprise-note, .love-letter, .tap-petal, .celebration-petal, .love-heart, .memory-reel, .memory-track.is-ready, .kitty-kicker i, .kitty-bow, .kitty-sticker, .kitty-spark, .lock-bow, .lock-card.is-wrong { animation: none; }
       .hero-bg, .ribbon-progress__fill, .envelope, .envelope-flap, .envelope-paper, .wax-seal, .flower-head, .flower-petal, .flower-core, .pressed-flower, .pressed-flower__head, .answers button, .reveal-button, .kitty-mail-face, .kitty-bow, .love-lock, .lock-card, .lock-submit { transition: none; }
       .memory-reel__window { overflow-x: auto; scroll-snap-type: x mandatory; }
       .memory-group[aria-hidden="true"] { display: none; }
       .reel-card { scroll-snap-align: center; }
+    }
+
+    /* Kitty candy world — original CSS-drawn cat stickers for the opening scene. */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, .9) 0 5px, transparent 6px),
+        radial-gradient(circle at 86% 24%, rgba(228, 61, 98, .14) 0 7px, transparent 8px),
+        radial-gradient(circle at 22% 82%, rgba(255, 255, 255, .82) 0 8px, transparent 9px),
+        linear-gradient(145deg, #ffd6e5 0%, #fff1f6 45%, #ffc8dc 100%);
+      background-size: 86px 86px, 110px 110px, 132px 132px, auto;
+    }
+    .hero::after {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 253, 252, .9) 0 25%, rgba(255, 253, 252, .42) 46%, transparent 68%),
+        linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(228, 61, 98, .05));
+    }
+    .hero-kitty-world {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .kitty-sticker {
+      position: absolute;
+      width: 190px;
+      height: 142px;
+      border: 5px solid rgba(228, 61, 98, .08);
+      border-radius: 48% 48% 45% 45%;
+      background: rgba(255, 253, 252, .9);
+      box-shadow: 12px 16px 0 rgba(228, 61, 98, .08), 0 22px 45px rgba(121, 47, 70, .1);
+      animation: kitty-float 7s ease-in-out infinite;
+    }
+    .kitty-sticker::before,
+    .kitty-sticker::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -42px;
+      width: 76px;
+      height: 78px;
+      border: 5px solid rgba(228, 61, 98, .08);
+      background: rgba(255, 253, 252, .92);
+      clip-path: polygon(50% 0, 100% 100%, 0 86%);
+    }
+    .kitty-sticker::before { left: 9px; transform: rotate(-14deg); }
+    .kitty-sticker::after { right: 9px; transform: scaleX(-1) rotate(-14deg); }
+    .kitty-sticker--left { top: 15%; left: -52px; transform: rotate(-10deg); }
+    .kitty-sticker--right { top: 16%; right: -42px; transform: rotate(9deg); animation-delay: -2.4s; }
+    .kitty-sticker--bottom { right: 11%; bottom: -82px; transform: scale(.88) rotate(-5deg); opacity: .72; animation-delay: -4.8s; }
+    .kitty-sticker__eye,
+    .kitty-sticker__nose,
+    .kitty-sticker__whisker {
+      position: absolute;
+      display: block;
+      background: var(--ink);
+    }
+    .kitty-sticker__eye {
+      top: 55px;
+      width: 10px;
+      height: 17px;
+      border-radius: 50%;
+    }
+    .kitty-sticker__eye--left { left: 56px; }
+    .kitty-sticker__eye--right { right: 56px; }
+    .kitty-sticker__nose {
+      top: 71px;
+      left: 50%;
+      width: 17px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--kitty-yellow);
+      transform: translateX(-50%);
+    }
+    .kitty-sticker__whisker {
+      top: 75px;
+      width: 46px;
+      height: 2px;
+      box-shadow: 0 -12px var(--ink), 0 12px var(--ink);
+    }
+    .kitty-sticker__whisker--left { left: -13px; transform: rotate(3deg); }
+    .kitty-sticker__whisker--right { right: -13px; transform: rotate(-3deg); }
+    .kitty-sticker__bow {
+      position: absolute;
+      z-index: 2;
+      top: -25px;
+      left: 5px;
+      width: 68px;
+      height: 50px;
+      display: block;
+      background:
+        radial-gradient(ellipse at 21% 50%, var(--kitty-red) 0 43%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #bd2447 0 21%, transparent 23%),
+        radial-gradient(ellipse at 79% 50%, var(--kitty-red) 0 43%, transparent 45%);
+      filter: drop-shadow(4px 5px 0 rgba(153, 27, 61, .14));
+      transform: rotate(-9deg);
+    }
+    .kitty-spark {
+      position: absolute;
+      display: block;
+      color: var(--kitty-red);
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      line-height: 1;
+      text-shadow: 4px 5px 0 rgba(255, 255, 255, .7);
+      animation: kitty-sparkle 4.2s ease-in-out infinite;
+    }
+    .kitty-spark--one { top: 9%; left: 24%; transform: rotate(-12deg); }
+    .kitty-spark--two { top: 66%; left: 8%; animation-delay: -1.4s; }
+    .kitty-spark--three { right: 19%; bottom: 13%; animation-delay: -2.8s; }
+    @keyframes kitty-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+    @keyframes kitty-sparkle {
+      0%, 100% { scale: .92; opacity: .66; }
+      50% { scale: 1.12; opacity: 1; }
+    }
+
+    .flower-choice-status {
+      min-height: 27px;
+      margin: 16px 0 0;
+      color: var(--kitty-red);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .flower-choice-status::before { content: "♡ "; }
+    .flower-choice-status.is-complete::before { content: "♥ "; }
+
+    @media (max-width: 760px) {
+      .kitty-sticker { width: 126px; height: 96px; opacity: .78; }
+      .kitty-sticker::before,
+      .kitty-sticker::after { top: -30px; width: 54px; height: 58px; }
+      .kitty-sticker::before { left: 4px; }
+      .kitty-sticker::after { right: 4px; }
+      .kitty-sticker--left { top: 11%; left: -68px; }
+      .kitty-sticker--right { top: 24%; right: -70px; }
+      .kitty-sticker--bottom { right: 4%; bottom: -47px; transform: scale(.7) rotate(-5deg); }
+      .kitty-sticker__eye { top: 35px; width: 7px; height: 12px; }
+      .kitty-sticker__eye--left { left: 38px; }
+      .kitty-sticker__eye--right { right: 38px; }
+      .kitty-sticker__nose { top: 46px; width: 12px; height: 9px; }
+      .kitty-sticker__whisker { top: 49px; width: 31px; box-shadow: 0 -8px var(--ink), 0 8px var(--ink); }
+      .kitty-sticker__whisker--left { left: -9px; }
+      .kitty-sticker__whisker--right { right: -9px; }
+      .kitty-sticker__bow { top: -20px; left: 0; width: 48px; height: 36px; }
+      .kitty-spark--one { top: 8%; left: 12%; }
+      .kitty-spark--two { top: 61%; left: 3%; }
+      .kitty-spark--three { right: 6%; bottom: 7%; }
     }
 
     body.is-locked { overflow: hidden; }
@@ -1913,6 +2062,12 @@
   <main id="main" inert aria-hidden="true">
     <section class="scene hero" aria-labelledby="hero-title">
       <span class="hero-bg" aria-hidden="true"></span>
+      <div class="hero-kitty-world" aria-hidden="true">
+        <span class="kitty-sticker kitty-sticker--left"><i class="kitty-sticker__eye kitty-sticker__eye--left"></i><i class="kitty-sticker__eye kitty-sticker__eye--right"></i><i class="kitty-sticker__nose"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--left"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--right"></i><i class="kitty-sticker__bow"></i></span>
+        <span class="kitty-sticker kitty-sticker--right"><i class="kitty-sticker__eye kitty-sticker__eye--left"></i><i class="kitty-sticker__eye kitty-sticker__eye--right"></i><i class="kitty-sticker__nose"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--left"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--right"></i><i class="kitty-sticker__bow"></i></span>
+        <span class="kitty-sticker kitty-sticker--bottom"><i class="kitty-sticker__eye kitty-sticker__eye--left"></i><i class="kitty-sticker__eye kitty-sticker__eye--right"></i><i class="kitty-sticker__nose"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--left"></i><i class="kitty-sticker__whisker kitty-sticker__whisker--right"></i><i class="kitty-sticker__bow"></i></span>
+        <span class="kitty-spark kitty-spark--one">♥</span><span class="kitty-spark kitty-spark--two">♡</span><span class="kitty-spark kitty-spark--three">♥</span>
+      </div>
       <div class="petal-air" aria-hidden="true">
         <i class="air-petal"></i><i class="air-petal"></i><i class="air-petal"></i><i class="air-petal"></i>
       </div>
@@ -2001,8 +2156,8 @@
     <section id="petal-note" class="scene petal-note" aria-labelledby="petal-note-title" hidden>
       <div class="petal-note__content">
         <p class="chapter">ดอกไม้สามดอก สามข้อความ</p>
-        <h2 id="petal-note-title">โมเดลอยากเลือก<br>ดอกไหนก่อน?</h2>
-        <p class="soft-copy">เลือกได้หนึ่งดอก แล้วจดหมายเล็ก ๆ จะเปิดออก</p>
+        <h2 id="petal-note-title">เบบี๋อยากเลือก<br>ดอกไหนก่อน?</h2>
+        <p class="soft-copy">แตะให้ครบทั้งสามดอก อ่านทุกข้อความ แล้วค่อยไปต่อพร้อมกันนะ</p>
         <div class="flower-choices" aria-label="เลือกดอกไม้เพื่อเปิดข้อความ">
           <button class="pressed-flower" data-note="วันที่ 1 มกราคม จะพิเศษขึ้นทุกปี เพราะเป็นวันที่เรื่องของเราเริ่มต้น" aria-label="เลือกดอกคอสมอส" aria-pressed="false">
             <span class="pressed-flower__head" aria-hidden="true"><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><b class="choice-core"></b></span><span>คอสมอส</span>
@@ -2014,6 +2169,7 @@
             <span class="pressed-flower__head" aria-hidden="true"><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><b class="choice-core"></b></span><span>เดซี่</span>
           </button>
         </div>
+        <p id="flower-choice-status" class="flower-choice-status" role="status" aria-live="polite">เลือกแล้ว 0 จาก 3 ดอก</p>
         <p id="surprise-note" class="surprise-note" role="status" aria-live="polite" hidden></p>
       </div>
     </section>
@@ -2184,6 +2340,7 @@
     let unlocked = false;
     let opened = false;
     let bloomed = new Set();
+    let selectedNotes = new Set();
     let noteChosen = false;
     let quizDone = false;
     let revealed = false;
@@ -2363,6 +2520,7 @@
     function resetExperience() {
       opened = false;
       bloomed = new Set();
+      selectedNotes = new Set();
       noteChosen = false;
       quizDone = false;
       revealed = false;
@@ -2377,6 +2535,8 @@
       flowerButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
       $("#bloom-status").textContent = "บานแล้ว 0 จาก 6 ดอก";
       noteButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+      $("#flower-choice-status").textContent = "เลือกแล้ว 0 จาก 3 ดอก";
+      $("#flower-choice-status").classList.remove("is-complete");
       $("#surprise-note").hidden = true;
       $("#surprise-note").textContent = "";
       $$(".answers button").forEach((button) => {
@@ -2444,14 +2604,26 @@
 
     noteButtons.forEach((button) => {
       button.addEventListener("click", (event) => {
-        noteChosen = true;
-        noteButtons.forEach((choice) => choice.setAttribute("aria-pressed", String(choice === button)));
+        if (selectedNotes.has(button)) return;
+        selectedNotes.add(button);
+        button.setAttribute("aria-pressed", "true");
         $("#surprise-note").textContent = button.dataset.note;
         $("#surprise-note").hidden = false;
         createTapPetals(event.clientX, event.clientY, 9);
-        revealSection($("#quiz"));
+
+        const allNotesChosen = selectedNotes.size === noteButtons.length;
+        noteChosen = allNotesChosen;
+        $("#flower-choice-status").textContent = allNotesChosen
+          ? "ครบทั้ง 3 ดอกแล้ว — ไปต่อด้วยกันนะ"
+          : `เลือกแล้ว ${selectedNotes.size} จาก ${noteButtons.length} ดอก • เหลืออีก ${noteButtons.length - selectedNotes.size} ดอก`;
+        $("#flower-choice-status").classList.toggle("is-complete", allNotesChosen);
         updateProgress();
-        window.setTimeout(() => scrollToSection($("#quiz")), reducedMotion.matches ? 0 : 950);
+
+        if (allNotesChosen) {
+          revealSection($("#quiz"));
+          celebratePetals(20);
+          window.setTimeout(() => scrollToSection($("#quiz")), reducedMotion.matches ? 0 : 850);
+        }
       });
     });
 
