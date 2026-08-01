@@ -927,10 +927,6 @@
     @keyframes memory-reel-drift {
       to { transform: translate3d(calc(-50% - 12px), 0, 0); }
     }
-    .memory-reel:hover .memory-track,
-    .memory-reel:focus-within .memory-track {
-      animation-play-state: paused;
-    }
     .memory-group {
       display: flex;
       gap: 24px;
@@ -2339,7 +2335,7 @@
             </div>
           </div>
         </div>
-        <p class="memory-reel__hint">รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”</p>
+        <p class="memory-reel__hint">รูปจะเลื่อนไปเรื่อย ๆ และหยุดได้เฉพาะเมื่อกดปุ่ม “หยุดรูปเลื่อน”</p>
 
         <section id="moving-memories" class="moving-memories" aria-labelledby="moving-memories-title">
           <div class="moving-memories__heading">
@@ -2421,7 +2417,7 @@
       reelToggle.hidden = reducedMotion.matches;
       $(".memory-reel__hint").textContent = reducedMotion.matches
         ? "ปัดซ้าย–ขวาเพื่อดูรูปทีละใบได้ตามจังหวะของเบบี๋"
-        : "รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”";
+        : "รูปจะเลื่อนไปเรื่อย ๆ และหยุดได้เฉพาะเมื่อกดปุ่ม “หยุดรูปเลื่อน”";
     }
 
     if ("IntersectionObserver" in window) {
