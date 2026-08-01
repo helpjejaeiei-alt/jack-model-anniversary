@@ -914,6 +914,7 @@
       background: linear-gradient(270deg, var(--paper), transparent);
     }
     .memory-track {
+      --reel-loop-shift: calc(-50% - 12px);
       display: flex;
       width: max-content;
       gap: 24px;
@@ -925,7 +926,7 @@
     .memory-track.is-ready:not(.is-paused) { will-change: transform; }
     .memory-track.is-paused { animation-play-state: paused; }
     @keyframes memory-reel-drift {
-      to { transform: translate3d(calc(-50% - 12px), 0, 0); }
+      to { transform: translate3d(var(--reel-loop-shift), 0, 0); }
     }
     .memory-group {
       display: flex;
@@ -1234,10 +1235,6 @@
       .memory-reel__window { margin-top: 28px; }
       .memory-group { gap: 16px; }
       .memory-track { gap: 16px; padding-left: 8px; }
-      .memory-track.is-ready { animation-name: memory-reel-drift-mobile; }
-      @keyframes memory-reel-drift-mobile {
-        to { transform: translate3d(calc(-50% - 8px), 0, 0); }
-      }
       .reel-card { flex-basis: min(230px, 72vw); }
       .memory-reel__window::before,
       .memory-reel__window::after { width: 34px; }
@@ -2409,6 +2406,22 @@
     memoryGroupClone.removeAttribute("id");
     memoryGroupClone.setAttribute("aria-hidden", "true");
     memoryTrack.appendChild(memoryGroupClone);
+
+    function syncReelDistance() {
+      const loopDistance = memoryGroupClone.offsetLeft - memoryGroup.offsetLeft;
+      if (loopDistance > 0) {
+        memoryTrack.style.setProperty("--reel-loop-shift", `${-loopDistance}px`);
+      }
+    }
+
+    syncReelDistance();
+    window.addEventListener("load", syncReelDistance, { once: true });
+    if ("ResizeObserver" in window) {
+      const reelResizeObserver = new ResizeObserver(syncReelDistance);
+      reelResizeObserver.observe(memoryGroup);
+    } else {
+      window.addEventListener("resize", syncReelDistance);
+    }
     memoryTrack.classList.add("is-ready");
 
     function syncReelMotion() {
