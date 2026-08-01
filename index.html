@@ -770,6 +770,56 @@
       pointer-events: none;
     }
     .love-letter > * { position: relative; }
+    .love-letter p {
+      max-width: 65ch;
+      margin: 0 0 20px;
+      line-height: 1.78;
+    }
+    #letter-heading {
+      margin-bottom: 22px;
+      color: var(--kitty-red);
+      font-size: 1.28rem;
+    }
+    .letter-confession {
+      color: var(--berry);
+      font-weight: 800;
+    }
+    .letter-promise {
+      position: relative;
+      max-width: 59ch;
+      margin: 30px 0 28px;
+      padding: 22px 26px 20px;
+      border-radius: 16px;
+      background: #fff0f5;
+      color: var(--ink);
+      transform: rotate(.35deg);
+    }
+    .letter-promise::before {
+      content: "♥";
+      position: absolute;
+      top: -16px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--kitty-red);
+      color: var(--ivory);
+      font-size: 1rem;
+      transform: rotate(8deg);
+    }
+    .letter-promise strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--kitty-red);
+    }
+    .letter-promise p { margin: 0; }
+    .letter-ps {
+      padding-top: 18px;
+      border-top: 1px dashed var(--kitty-pink);
+      color: var(--berry);
+    }
     @keyframes letter-bloom {
       from { opacity: 0; transform: translateY(32px) rotate(-1deg) scale(.96); clip-path: inset(0 0 72% 0); }
       to { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); clip-path: inset(0); }
@@ -1179,6 +1229,8 @@
       .finale h2 br { display: none; }
       .love-letter { margin-top: 40px; padding: 42px 28px; transform: none; }
       .love-letter::before { inset: 12px; }
+      .love-letter p { line-height: 1.72; }
+      .letter-promise { margin-inline: -6px; padding: 22px 20px 18px; transform: none; }
       .memory-reel { --reel-duration: 52s; padding-bottom: 68px; }
       .memory-reel__heading { grid-template-columns: 1fr; }
       .memory-reel__heading h3 { font-size: clamp(2.6rem, 13vw, 4rem); }
@@ -2047,7 +2099,7 @@
         <i class="lock-whisker lock-whisker--right"></i>
       </span>
       <p class="lock-kicker">FOR MODEL ONLY</p>
-      <h2 id="lock-title">จดหมายลับ<br>สำหรับโมเดล</h2>
+      <h2 id="lock-title">จดหมายลับ<br>สำหรับเบบี๋</h2>
       <p class="lock-copy">ใส่วันแรกของเราให้ถูก แล้วคิตตี้จะเปิดทางเข้าสวนความทรงจำให้</p>
       <form id="lock-form" class="lock-form" novalidate>
         <label class="lock-label" for="anniversary-code">รหัสวันครบรอบ 6 หลัก</label>
@@ -2075,9 +2127,9 @@
         <span class="kitty-kicker" aria-hidden="true"><i></i> KITTY LOVE LETTER <i></i></span>
         <p class="date-mark">01 • 01 • 2568</p>
         <h1 id="hero-title">สวนดอกไม้<br>ของ <em aria-label="แจ๊ค รัก โมเดล">แจ๊ค <span class="love-heart" aria-hidden="true">♥</span> โมเดล</em></h1>
-        <p class="hero-copy">จดหมายฉบับนี้จะค่อย ๆ เบ่งบาน เมื่อโมเดลแตะลงไปทีละนิด</p>
+        <p class="hero-copy">จดหมายฉบับนี้จะค่อย ๆ เบ่งบาน เมื่อเบบี๋แตะลงไปทีละนิด</p>
         <button id="open-envelope" class="envelope" aria-label="เปิดจดหมายจากแจ๊ค" aria-expanded="false">
-          <span class="envelope-paper">ถึง โมเดล</span>
+          <span class="envelope-paper">ถึง เบบี๋</span>
           <span class="envelope-flap" aria-hidden="true"></span>
           <span class="kitty-mail-face" aria-hidden="true">
             <i class="kitty-eye kitty-eye--left"></i>
@@ -2120,7 +2172,7 @@
 
     <section id="bloom" class="scene bloom-scene" aria-labelledby="bloom-title" hidden>
       <div class="bloom-intro">
-        <p class="chapter">ภารกิจของโมเดล</p>
+        <p class="chapter">ภารกิจของเบบี๋</p>
         <h2 id="bloom-title">แตะดอกตูม<br>ให้สวนของเราบาน</h2>
         <p class="soft-copy">ดอกไม้แต่ละดอกเก็บหนึ่งคำจากเรื่องของเราเอาไว้</p>
         <p id="bloom-status" class="bloom-status" role="status" aria-live="polite">บานแล้ว 0 จาก 6 ดอก</p>
@@ -2146,9 +2198,9 @@
           <span class="flower-head" aria-hidden="true"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><b class="flower-core"></b></span>
           <span class="flower-label">แจ๊ค</span>
         </button>
-        <button class="flower-button" data-word="โมเดล" aria-label="ทำดอกไม้คำว่าโมเดลให้บาน" aria-pressed="false">
+        <button class="flower-button" data-word="เบบี๋" aria-label="ทำดอกไม้คำว่าเบบี๋ให้บาน" aria-pressed="false">
           <span class="flower-head" aria-hidden="true"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><b class="flower-core"></b></span>
-          <span class="flower-label">โมเดล</span>
+          <span class="flower-label">เบบี๋</span>
         </button>
       </div>
     </section>
@@ -2159,13 +2211,13 @@
         <h2 id="petal-note-title">เบบี๋อยากเลือก<br>ดอกไหนก่อน?</h2>
         <p class="soft-copy">แตะให้ครบทั้งสามดอก อ่านทุกข้อความ แล้วค่อยไปต่อพร้อมกันนะ</p>
         <div class="flower-choices" aria-label="เลือกดอกไม้เพื่อเปิดข้อความ">
-          <button class="pressed-flower" data-note="วันที่ 1 มกราคม จะพิเศษขึ้นทุกปี เพราะเป็นวันที่เรื่องของเราเริ่มต้น" aria-label="เลือกดอกคอสมอส" aria-pressed="false">
+          <button class="pressed-flower" data-note="ตั้งแต่วันที่ 1 มกราคม 2568 ปฏิทินของแจ๊คก็มีวันโปรดเพิ่มขึ้นหนึ่งวัน—วันที่ได้เริ่มเรียกเบบี๋ว่า “คนของแจ๊ค” ♡" aria-label="เลือกดอกคอสมอส" aria-pressed="false">
             <span class="pressed-flower__head" aria-hidden="true"><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><b class="choice-core"></b></span><span>คอสมอส</span>
           </button>
-          <button class="pressed-flower" data-note="ชื่อของแจ๊คกับโมเดล อยู่บนเรื่องเดียวกันแล้วตั้งแต่วันนั้น" aria-label="เลือกดอกกุหลาบ" aria-pressed="false">
+          <button class="pressed-flower" data-note="ถ้าให้แจ๊คเลือกดอกไม้ที่น่ารักที่สุดในสวน แจ๊คก็จะโกงเลือกเบบี๋อยู่ดี เพราะยิ้มทีเดียว ดอกไม้แพ้หมดเลย ♥" aria-label="เลือกดอกกุหลาบ" aria-pressed="false">
             <span class="pressed-flower__head" aria-hidden="true"><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><b class="choice-core"></b></span><span>กุหลาบ</span>
           </button>
-          <button class="pressed-flower" data-note="ทุกวันที่ผ่านไป ทำให้คำว่า “เรา” เติบโตขึ้นอีกหนึ่งวัน" aria-label="เลือกดอกเดซี่" aria-pressed="false">
+          <button class="pressed-flower" data-note="ไม่ว่าเบบี๋จะอยู่ในโหมดสดใส โหมดง่วง หรือโหมดแก้มป่องงอนนิด ๆ แจ๊คก็ชอบทุกเวอร์ชัน และอยากอยู่ข้าง ๆ ทุกโหมดเลย" aria-label="เลือกดอกเดซี่" aria-pressed="false">
             <span class="pressed-flower__head" aria-hidden="true"><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><i class="choice-petal"></i><b class="choice-core"></b></span><span>เดซี่</span>
           </button>
         </div>
@@ -2180,7 +2232,7 @@
         <h2 id="quiz-title">คนโปรดของแจ๊ค<br>คือใครนะ?</h2>
         <div class="answers" aria-label="ตัวเลือกคำตอบ">
           <button data-answer="หมูกระทะ">หมูกระทะ</button>
-          <button data-answer="โมเดล">โมเดล</button>
+          <button data-answer="เบบี๋">เบบี๋</button>
           <button data-answer="วันหยุด">วันหยุด</button>
         </div>
         <p id="quiz-message" class="quiz-message" role="status" aria-live="polite"></p>
@@ -2188,15 +2240,23 @@
     </section>
 
     <section id="final" class="scene finale" aria-labelledby="final-title" hidden>
-      <p class="chapter">จดหมายดอกสุดท้าย ถึง โมเดล</p>
+      <p class="chapter">จดหมายดอกสุดท้าย ถึง เบบี๋</p>
       <h2 id="final-title">ขอบคุณที่ทำให้<br>ทุกวันที่มีเรา<br><em>เบ่งบานขึ้นเสมอ</em></h2>
       <button id="reveal" class="reveal-button" aria-expanded="false">เปิดข้อความจากแจ๊ค</button>
 
       <article id="love-letter" class="love-letter" tabindex="-1" aria-labelledby="letter-heading" hidden>
-        <p id="letter-heading"><strong>ถึงโมเดล,</strong></p>
-        <p>ตั้งแต่วันที่ 1 มกราคม 2568 วันแรกของทุกปีก็มีความหมายเพิ่มขึ้นอีกหนึ่งอย่าง—มันคือวันที่เรื่องของเราเริ่มต้น</p>
-        <p>ขอบคุณที่อยู่ในทุกวันธรรมดา และทำให้วันเหล่านั้นกลายเป็นความทรงจำที่แจ๊คอยากเก็บไว้นานที่สุด</p>
-        <p class="signature">รักนะ,<br><strong>แจ๊ค</strong> ♥</p>
+        <p id="letter-heading"><strong>ถึงเบบี๋คนโปรดของแจ๊ค,</strong></p>
+        <p class="letter-confession">แจ๊คมีเรื่องจะสารภาพ… ตั้งแต่มีเบบี๋เข้ามา วันธรรมดาของแจ๊คก็แอบพิเศษขึ้นทุกวันเลย</p>
+        <p>ตั้งแต่วันที่ 1 มกราคม 2568 วันแรกของทุกปีก็ไม่ได้เป็นแค่วันขึ้นปีใหม่อีกต่อไป แต่มันกลายเป็นวันแรกของ “เรา” วันที่แจ๊คได้เริ่มมีคนหนึ่งให้คิดถึง ให้ยิ้มตาม และให้เรียกว่าเบบี๋ได้เต็มปากเต็มคำ</p>
+        <p>แจ๊คชอบเบบี๋ในทุกเวอร์ชันนะ ทั้งตอนยิ้มหวาน ตอนกินของอร่อยอย่างตั้งใจ ตอนเล่นอะไรตลก ๆ ด้วยกัน รวมถึงตอนแก้มป่องงอนนิดเดียวด้วย—ถึงตอนนั้นแจ๊คอาจจะแกล้งทำเป็นไม่กลัว แต่จริง ๆ พร้อมง้อแล้วหนึ่งร้อยเปอร์เซ็นต์</p>
+        <p>ขอบคุณที่เข้ามาอยู่ในรูปถ่าย ในบทสนทนา ในมื้อธรรมดา และในความทรงจำเล็ก ๆ มากมาย ขอบคุณที่ทำให้คำว่า “คิดถึง” มีหน้าตาเป็นเบบี๋ และทำให้คำว่า “ความสุข” ของแจ๊คมีชื่อเรียกที่น่ารักขนาดนี้</p>
+        <div class="letter-promise">
+          <strong>สัญญาฉบับจิ๋วของแจ๊ค ♡</strong>
+          <p>จะคอยอยู่ข้าง ๆ ในวันที่เบบี๋สดใส และจะไม่หายไปไหนในวันที่เบบี๋เหนื่อย จะช่วยเก็บรอยยิ้ม เพิ่มกอดเวลาใจบาง และหาเรื่องแกล้งให้เบบี๋ขำไปเรื่อย ๆ</p>
+        </div>
+        <p>แจ๊คอาจไม่รู้ว่าอนาคตของเราจะมีรูปเพิ่มอีกกี่ใบ หรือมีเรื่องให้เล่าอีกกี่ตอน แต่ที่รู้แน่ ๆ คือแจ๊คยังอยากให้ทุกตอนต่อจากนี้มีเบบี๋อยู่ข้าง ๆ เหมือนเดิมนะ</p>
+        <p class="letter-ps"><strong>ป.ล.</strong> ในสวนนี้มีดอกไม้หลายดอกก็จริง แต่คนที่น่ารักที่สุดยังเป็นเบบี๋อยู่ดี ห้ามเถียง เพราะคนทำเว็บเป็นคนตัดสินเอง 😝</p>
+        <p class="signature">รักเบบี๋มาก ๆ นะ,<br><strong>แจ๊ค</strong> ♥</p>
       </article>
 
       <section id="memory-reel" class="memory-reel" aria-labelledby="memory-reel-title" hidden>
@@ -2214,7 +2274,7 @@
                 <div class="reel-photo">
                   <img src="media/photo-01-intimate.webp" alt="แจ๊คและโมเดลนอนถ่ายรูปใกล้กัน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>มุมใกล้ ๆ ที่มีโมเดลอยู่ข้างกัน</figcaption>
+                <figcaption>มุมใกล้ ๆ ที่มีเบบี๋อยู่ข้างกัน</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
                 <div class="reel-photo">
@@ -2226,7 +2286,7 @@
                 <div class="reel-photo">
                   <img src="media/photo-03-bite.webp" alt="โมเดลกำลังชิมอาหารจากตะเกียบ" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>หนึ่งคำพอดีของโมเดล</figcaption>
+                <figcaption>หนึ่งคำพอดีของเบบี๋</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
                 <div class="reel-photo">
@@ -2250,7 +2310,7 @@
                 <div class="reel-photo">
                   <img src="media/photo-07-pink-phone.webp" alt="โมเดลถือโทรศัพท์สีชมพูและยิ้มอยู่ใต้แสงไฟกลางคืน" width="1080" height="1350" loading="lazy" decoding="async">
                 </div>
-                <figcaption>โมเดลกับโทรศัพท์สีชมพูคู่ใจ</figcaption>
+                <figcaption>เบบี๋กับโทรศัพท์สีชมพูคู่ใจ</figcaption>
               </figure>
               <figure class="reel-card" role="listitem">
                 <div class="reel-photo">
@@ -2300,7 +2360,7 @@
                 <source src="media/memory-moment-02.mp4" type="video/mp4">
                 เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ
               </video>
-              <figcaption>โมเดลในโหมดตั้งใจที่สุด</figcaption>
+              <figcaption>เบบี๋ในโหมดตั้งใจที่สุด</figcaption>
             </figure>
             <figure class="video-card">
               <video class="memory-video" controls playsinline preload="metadata" poster="media/video-poster-03.jpg">
@@ -2310,7 +2370,7 @@
               <figcaption>ช่วงเวลานุ่ม ๆ ของเราสองคน</figcaption>
             </figure>
           </div>
-          <p class="video-note">วิดีโอจะไม่เล่นเอง — โมเดลเป็นคนเลือกจังหวะทุกครั้ง ♡</p>
+          <p class="video-note">วิดีโอจะไม่เล่นเอง — เบบี๋เป็นคนเลือกจังหวะทุกครั้ง ♡</p>
         </section>
       </section>
 
@@ -2360,7 +2420,7 @@
       memoryTrack.classList.toggle("is-paused", shouldPause);
       reelToggle.hidden = reducedMotion.matches;
       $(".memory-reel__hint").textContent = reducedMotion.matches
-        ? "ปัดซ้าย–ขวาเพื่อดูรูปทีละใบได้ตามจังหวะของโมเดล"
+        ? "ปัดซ้าย–ขวาเพื่อดูรูปทีละใบได้ตามจังหวะของเบบี๋"
         : "รูปจะหยุดชั่วคราวเมื่อวางเมาส์ หรือกดปุ่ม “หยุดรูปเลื่อน”";
     }
 
@@ -2447,7 +2507,7 @@
       lockInput.disabled = true;
       lockSubmit.disabled = true;
       lockSubmit.textContent = "ปลดล็อกแล้ว ♥";
-      lockMessage.textContent = "ถูกต้อง — คิตตี้กำลังเปิดจดหมายให้โมเดล";
+      lockMessage.textContent = "ถูกต้อง — คิตตี้กำลังเปิดจดหมายให้เบบี๋";
       loveLock.classList.add("is-unlocking");
 
       window.setTimeout(() => {
@@ -2630,14 +2690,14 @@
     $$(".answers button").forEach((button) => {
       button.addEventListener("click", (event) => {
         if (quizDone) return;
-        if (button.dataset.answer !== "โมเดล") {
+        if (button.dataset.answer !== "เบบี๋") {
           $("#quiz-message").textContent = "เกือบถูกแล้ว… ลองมองคนที่กำลังถือโทรศัพท์อยู่สิ 🌷";
           createTapPetals(event.clientX, event.clientY, 3);
           return;
         }
         quizDone = true;
         button.dataset.state = "correct";
-        button.textContent = "โมเดล ✓";
+        button.textContent = "เบบี๋ ✓";
         $$(".answers button").forEach((answer) => { answer.disabled = true; });
         $("#quiz-message").textContent = "ถูกต้องที่สุดในสวนนี้ ✿";
         revealSection($("#final"));
